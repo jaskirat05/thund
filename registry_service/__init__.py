@@ -1,0 +1,1 @@
+"""Thund registry service package."""

@@ -1,0 +1,33 @@
+{
+  "_blocks_class_name": "Florence2ImageAnnotatorBlock",
+  "_class_name": "ModularPipeline",
+  "_diffusers_version": "0.37.0.dev0",
+  "image_annotator": [
+    null,
+    null,
+    {
+      "pretrained_model_name_or_path": "florence-community/Florence-2-base-ft",
+      "revision": null,
+      "subfolder": "",
+      "type_hint": [
+        "transformers",
+        "Florence2ForConditionalGeneration"
+      ],
+      "variant": null
+    }
+  ],
+  "image_annotator_processor": [
+    null,
+    null,
+    {
+      "pretrained_model_name_or_path": "florence-community/Florence-2-base-ft",
+      "revision": null,
+      "subfolder": "",
+      "type_hint": [
+        "transformers",
+        "AutoProcessor"
+      ],
+      "variant": null
+    }
+  ]
+}

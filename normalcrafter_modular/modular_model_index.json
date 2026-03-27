@@ -1,0 +1,61 @@
+{
+  "_blocks_class_name": "NormalCrafterVideoBlock",
+  "_class_name": "ModularPipeline",
+  "_diffusers_version": "0.37.0.dev0",
+  "vae": [
+    null,
+    null,
+    {
+      "pretrained_model_name_or_path": "Yanrui95/NormalCrafter",
+      "revision": null,
+      "subfolder": "vae",
+      "type_hint": [
+        "diffusers",
+        "AutoencoderKLTemporalDecoder"
+      ],
+      "variant": null
+    }
+  ],
+  "image_encoder": [
+    null,
+    null,
+    {
+      "pretrained_model_name_or_path": "stabilityai/stable-video-diffusion-img2vid-xt",
+      "revision": null,
+      "subfolder": "image_encoder",
+      "type_hint": [
+        "transformers",
+        "CLIPVisionModelWithProjection"
+      ],
+      "variant": null
+    }
+  ],
+  "feature_extractor": [
+    null,
+    null,
+    {
+      "pretrained_model_name_or_path": "stabilityai/stable-video-diffusion-img2vid-xt",
+      "revision": null,
+      "subfolder": "feature_extractor",
+      "type_hint": [
+        "transformers",
+        "CLIPImageProcessor"
+      ],
+      "variant": null
+    }
+  ],
+  "scheduler": [
+    null,
+    null,
+    {
+      "pretrained_model_name_or_path": "stabilityai/stable-video-diffusion-img2vid-xt",
+      "revision": null,
+      "subfolder": "scheduler",
+      "type_hint": [
+        "diffusers",
+        "EulerDiscreteScheduler"
+      ],
+      "variant": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_class_name": "ImageResizeBlock",
+  "_diffusers_version": "0.36.0",
+  "auto_map": {
+    "ModularPipelineBlocks": "block.ImageResizeBlock"
+  },
+  "requirements": [
+    [
+      "Pillow",
+      ">=10.0.0"
+    ]
+  ]
+}

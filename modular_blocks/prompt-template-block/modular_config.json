@@ -1,0 +1,7 @@
+{
+  "_class_name": "PromptTemplateBlock",
+  "_diffusers_version": "0.36.0",
+  "auto_map": {
+    "ModularPipelineBlocks": "block.PromptTemplateBlock"
+  }
+}
