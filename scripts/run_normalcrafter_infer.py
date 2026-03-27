@@ -6,6 +6,7 @@ import sys
 import traceback
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +42,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--window-size", type=int, default=2)
     p.add_argument("--time-step-size", type=int, default=2)
     p.add_argument("--decode-chunk-size", type=int, default=1)
+    p.add_argument(
+        "--output-video",
+        default="thund/normalcrafter_output.mp4",
+        help="MP4 output path for full generated sequence.",
+    )
+    p.add_argument(
+        "--output-fps",
+        type=int,
+        default=0,
+        help="Override MP4 fps. If 0, uses model output fps (or --target-fps fallback).",
+    )
     p.add_argument(
         "--cpu-offload",
         default="model",
@@ -113,6 +125,21 @@ def main() -> int:
         preview = Path("thund") / "normalcrafter_preview_0.png"
         normal_frames[0].save(preview)
         print(f"[thund] wrote preview frame: {preview}")
+
+        out_video = Path(args.output_video)
+        out_video.parent.mkdir(parents=True, exist_ok=True)
+        write_fps = int(args.output_fps) if int(args.output_fps) > 0 else int(fps or args.target_fps or 8)
+        frames_np = np.stack([np.array(f.convert("RGB"), dtype=np.uint8) for f in normal_frames], axis=0)
+        try:
+            import imageio.v3 as iio
+
+            iio.imwrite(str(out_video), frames_np, fps=write_fps)
+            print(f"[thund] wrote output video: {out_video} (fps={write_fps})")
+        except Exception:
+            import imageio
+
+            imageio.mimsave(str(out_video), list(frames_np), fps=write_fps)
+            print(f"[thund] wrote output video: {out_video} (fps={write_fps})")
 
     print("[thund] done")
     return 0
